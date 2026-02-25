@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>MD → LinkedIn</h1>
+    <textarea id="md-input" placeholder="Colle ton Markdown ici..."></textarea>
+    <div class="actions">
+      <span id="char-count">0 / 3000</span>
+      <button id="btn-insert">Insérer dans LinkedIn</button>
+    </div>
+    <div id="status" class="status" hidden></div>
+    <details>
+      <summary>Prévisualiser</summary>
+      <pre id="preview"></pre>
+    </details>
+  </div>
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>
