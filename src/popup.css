@@ -42,6 +42,23 @@ textarea:focus {
   border-color: #0a66c2;
 }
 
+#upload-label {
+  display: block;
+  text-align: center;
+  padding: 8px;
+  border: 1px dashed #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+#upload-label:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
 .actions {
   display: flex;
   align-items: center;

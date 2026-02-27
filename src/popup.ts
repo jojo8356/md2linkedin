@@ -5,6 +5,7 @@ const btnInsert = document.getElementById("btn-insert") as HTMLButtonElement;
 const charCount = document.getElementById("char-count") as HTMLSpanElement;
 const preview = document.getElementById("preview") as HTMLPreElement;
 const status = document.getElementById("status") as HTMLDivElement;
+const fileInput = document.getElementById("file-input") as HTMLInputElement;
 
 function updatePreview() {
   const converted = mdToLinkedIn(textarea.value);
@@ -25,6 +26,25 @@ function showStatus(msg: string, type: "success" | "error") {
 }
 
 textarea.addEventListener("input", updatePreview);
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files?.[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    textarea.value = reader.result as string;
+    updatePreview();
+    showStatus(`${file.name} chargé`, "success");
+  };
+  reader.onerror = () => {
+    showStatus("Erreur de lecture du fichier", "error");
+  };
+  reader.readAsText(file);
+
+  // Reset so the same file can be re-selected
+  fileInput.value = "";
+});
 
 btnInsert.addEventListener("click", async () => {
   const converted = mdToLinkedIn(textarea.value);

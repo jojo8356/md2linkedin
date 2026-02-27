@@ -3,9 +3,19 @@
   "name": "MD to LinkedIn",
   "description": "Convert Markdown to LinkedIn-formatted posts",
   "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "action": {
     "default_popup": "src/popup.html",
-    "default_title": "MD → LinkedIn"
+    "default_title": "MD → LinkedIn",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "content_scripts": [
     {
