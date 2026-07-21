@@ -5,7 +5,7 @@ const btnInsert = document.getElementById("btn-insert") as HTMLButtonElement;
 const charCount = document.getElementById("char-count") as HTMLSpanElement;
 const preview = document.getElementById("preview") as HTMLPreElement;
 const status = document.getElementById("status") as HTMLDivElement;
-const fileInput = document.getElementById("file-input") as HTMLInputElement;
+const dropZone = document.getElementById("drop-zone") as HTMLDivElement;
 
 function updatePreview() {
   const converted = mdToLinkedIn(textarea.value);
@@ -27,10 +27,7 @@ function showStatus(msg: string, type: "success" | "error") {
 
 textarea.addEventListener("input", updatePreview);
 
-fileInput.addEventListener("change", () => {
-  const file = fileInput.files?.[0];
-  if (!file) return;
-
+function loadFile(file: File) {
   const reader = new FileReader();
   reader.onload = () => {
     textarea.value = reader.result as string;
@@ -41,9 +38,23 @@ fileInput.addEventListener("change", () => {
     showStatus("Erreur de lecture du fichier", "error");
   };
   reader.readAsText(file);
+}
 
-  // Reset so the same file can be re-selected
-  fileInput.value = "";
+dropZone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  dropZone.classList.add("dragover");
+});
+
+dropZone.addEventListener("dragleave", () => {
+  dropZone.classList.remove("dragover");
+});
+
+dropZone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropZone.classList.remove("dragover");
+  const file = e.dataTransfer?.files[0];
+  if (!file) return;
+  loadFile(file);
 });
 
 btnInsert.addEventListener("click", async () => {
